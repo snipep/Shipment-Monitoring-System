@@ -1,5 +1,7 @@
 # Shipment Monitoring Project: Firmware
 
+[![CI](https://github.com/snipep/Shipment-Monitoring-System/actions/workflows/ci.yml/badge.svg)](https://github.com/snipep/Shipment-Monitoring-System/actions/workflows/ci.yml)
+
 This repository contains the firmware for a smart shipment tracking system. The system is designed to monitor the condition and location of packages in real-time. It uses a two-device setup: a portable **Monitoring Device** that stays with the package and a **Host Device** on the transport vehicle that acts as a gateway to the internet.
 
 ---
@@ -41,3 +43,24 @@ The Monitoring Device reports its data to the **Host Device**, a more powerful u
     * **ESP-NOW:** Used for efficient, short-range communication between the two devices.
     * **MQTT:** The protocol used to publish sensor data over the cellular network. It’s lightweight and reliable, making it ideal for IoT applications.
 * **Modem Control:** The cellular modem is controlled using **AT Commands**, the industry standard for communicating with cellular and modem hardware.
+
+---
+
+## Build and Upload
+
+Both devices are [PlatformIO](https://platformio.org) projects for the ESP32.
+
+```bash
+# Host Device
+cd "Master Device/Master Device"
+cp include/secrets.example.h include/secrets.h    # then set the phone number for SMS alerts
+pio run -t upload
+
+# Monitoring Device
+cd "Monitoring Device"
+pio run -t upload
+```
+
+Git ignores `secrets.h`, so your phone number stays on your computer. Set the ESP-NOW peer address and encryption keys for your own boards in `lib/Comm/Comm.cpp` on both devices, and the MQTT broker in `lib/MQTT/MQTTClient.cpp`.
+
+> **Before real use:** the firmware points to a public MQTT test broker where anyone can read the shipment data, and the ESP-NOW keys in this repository are public. Use your own broker and keys.

@@ -1,6 +1,6 @@
 #include <Arduino.h>
 #include "Comm.h"
-#include "..\..\include\Msg.h"
+#include "../../include/Msg.h"
 #include "DHTSensor.h"
 #include "ADXL345Sensor.h"
 #include "TSL2561Sensor.h"

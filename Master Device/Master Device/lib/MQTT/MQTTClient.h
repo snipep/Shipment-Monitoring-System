@@ -2,7 +2,7 @@
 #define MQTT_CLIENT_H
 
 #include <Arduino.h>
-#include "..\..\include\Msg.h"
+#include "../../include/Msg.h"
 
 #pragma once
 extern String MQTT_BROKER;

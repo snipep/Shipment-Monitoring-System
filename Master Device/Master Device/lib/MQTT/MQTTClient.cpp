@@ -7,8 +7,8 @@ String MQTT_BROKER = "broker.emqx.io";
 String MQTT_PORT = "1883";
 String MQTT_TOPIC = "test/EC200U";
 String MQTT_CLIENTID = "ESP_EC200U_001";
-// #define MQTT_USERNAME "ShipmentMonitoringSystem"
-// #define MQTT_PASSWORD "IOT_POC_Ciklum"
+// #define MQTT_USERNAME "your-username"
+// #define MQTT_PASSWORD "your-password"
 
 
 extern HardwareSerial sim; // Make sure 'sim' is declared golablly

@@ -4,7 +4,7 @@
 #include <Arduino.h>
 #include <esp_now.h>
 #include <WiFi.h>
-#include "..\..\include\Msg.h"
+#include "../../include/Msg.h"
 
 
 extern uint8_t receiverAddress[6];

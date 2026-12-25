@@ -4,7 +4,7 @@
 #include <Arduino.h>
 #include <esp_now.h>
 #include <WiFi.h>
-#include "..\..\include\Msg.h"
+#include "../../include/Msg.h"
 
 void initESPNow();
 bool sendESPNowData(const uint8_t *peerAddr, const uint8_t *data, size_t len);

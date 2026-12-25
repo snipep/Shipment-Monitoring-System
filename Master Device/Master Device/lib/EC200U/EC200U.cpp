@@ -1,3 +1,4 @@
+#include "../../include/secrets.h" // copy include/secrets.example.h to include/secrets.h
 #include "EC200U.h"
 #include "EC200UHelper.h"
 #include <HardwareSerial.h>
@@ -8,7 +9,7 @@
 
 #define SIGNAL_THRESHOLD 10             // Minimum acceptable signal strength (RSSI value)
 const String apn = "airtelgprs.com";
-const String phoneNumber = "+918999550288";
+const String phoneNumber = ALERT_PHONE_NUMBER;
 
 
 HardwareSerial sim(2);
